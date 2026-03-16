@@ -11,7 +11,7 @@ const OPT_COLORS = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12'];
 export default function HostView() {
   const [status, setStatus]           = useState('connecting'); // connecting|lobby|countdown|question|reveal|leaderboard|ended
   const [players, setPlayers]         = useState([]);
-  const [playerUrl, setPlayerUrl]     = useState('');
+  const [playerUrl, setPlayerUrl]     = useState(window.location.origin);
   const [question, setQuestion]       = useState(null);
   const [timeLeft, setTimeLeft]       = useState(15);
   const [countdown, setCountdown]     = useState(null);
@@ -32,7 +32,6 @@ export default function HostView() {
     socket.emit('host:join');
 
     socket.on('host:welcome', (data) => {
-      setPlayerUrl(data.playerUrl);
       setPlayers(data.players || []);
       setStatus(data.status === 'lobby' ? 'lobby' : data.status);
     });
@@ -169,7 +168,7 @@ export default function HostView() {
               {playerUrl}
             </div>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 8 }}>
-              Make sure everyone is on the same Wi-Fi network
+              Anyone with this link can join from anywhere
             </div>
           </div>
 
